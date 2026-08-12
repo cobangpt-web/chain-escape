@@ -4,3 +4,6 @@ output/
 *.log
 *.tsbuildinfo
 .playwright-cli/
+
+.vercel
+.env*
