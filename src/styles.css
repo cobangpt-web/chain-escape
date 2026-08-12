@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --color-background: #061316;
+  --color-background-deep: #030b0d;
+  --color-foreground: #f1fbf7;
+  --color-muted-foreground: #9ab6b0;
+  --color-surface: #0b1e21;
+  --color-surface-raised: #10282b;
+  --color-surface-subtle: #0a191c;
+  --color-surface-hover: #173438;
+  --color-border: #24474a;
+  --color-border-strong: #3a696b;
+  --color-primary: #78f7d4;
+  --color-primary-strong: #a1ffe4;
+  --color-primary-foreground: #041614;
+  --color-primary-muted: #3ab99b;
+  --color-primary-soft: #113d36;
+  --color-primary-glow: rgba(120, 247, 212, 0.2);
+  --color-accent: #ff824d;
+  --color-accent-strong: #ff9b70;
+  --color-accent-soft: #452318;
+  --color-ghost: #fa69e2;
+  --color-ghost-soft: #44203f;
+  --color-danger: #ff8c92;
+  --color-danger-muted: #97484e;
+  --color-danger-soft: #351b20;
+  --color-danger-soft-hover: #472328;
+  --color-success: #91f7a1;
+  --color-success-muted: #3f8150;
+  --color-success-soft: #173521;
+  --color-warning: #ffd166;
+  --color-ring: #78f7d4;
+
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-scan: scan 4s linear infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(600%); }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background-deep);
+  color-scheme: dark;
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 32rem),
+    radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 36rem),
+    linear-gradient(180deg, var(--color-background), var(--color-background-deep));
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  border-radius: 0.65rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  transition: transform 120ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.app-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 4%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.game-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.25rem;
+  background: var(--color-background);
+  box-shadow:
+    0 30px 80px color-mix(in srgb, var(--color-background-deep) 85%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 8%, transparent) inset,
+    0 0 40px color-mix(in srgb, var(--color-accent) 7%, transparent);
+  isolation: isolate;
+}
+
+.home-preview-halo {
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 68%);
+}
+
+.howto-card {
+  position: relative;
+  display: grid;
+  min-height: 9.5rem;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 0.35rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface-raised) 92%, transparent), color-mix(in srgb, var(--color-surface) 78%, transparent));
+  padding: 0.85rem;
+}
+
+.howto-card::after {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2.4rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  content: "";
+  filter: blur(1rem);
+}
+
+.howto-number {
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.howto-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.howto-card strong {
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.howto-card > span:last-child {
+  color: var(--color-muted-foreground);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.room-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.room-status-waiting {
+  border: 1px solid color-mix(in srgb, var(--color-warning) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+  color: var(--color-warning);
+}
+
+.room-status-active {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.room-status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.game-frame::after {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  content: "";
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    color-mix(in srgb, var(--color-background-deep) 18%, transparent) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+.panel-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-glow::before {
+  position: absolute;
+  inset: 0 auto auto 12%;
+  width: 76%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  opacity: 0.75;
+}
+
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-warning) 0,
+    var(--color-warning) 8px,
+    var(--color-background-deep) 8px,
+    var(--color-background-deep) 16px
+  );
+}
+
+.touch-key {
+  display: grid;
+  min-width: 3.75rem;
+  min-height: 3.75rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  color: var(--color-primary);
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--color-background-deep) 60%, transparent);
+  backdrop-filter: blur(10px);
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-key:active {
+  background: var(--color-primary-soft);
+  transform: translateY(1px) scale(0.97);
+}
+
+.touch-key:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.touch-key:disabled {
+  opacity: 0.35;
+}
+
+.touch-key-jump {
+  display: flex;
+  min-width: 5.25rem;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: var(--color-accent-strong);
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    display: flex !important;
+  }
+}
+
+.countdown-number {
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 16vw, 9rem);
+  font-weight: 1000;
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  text-shadow: 0 0 50px var(--color-primary-glow);
+}
+
+.timer-critical {
+  color: var(--color-danger);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--color-danger) 40%, transparent);
+}
+
+.edit-card {
+  position: relative;
+  min-height: 7.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface-raised);
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.edit-card:hover:not(:disabled),
+.edit-card[data-selected="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+
+.edit-card:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.edit-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.edit-card[data-selected="true"]::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  box-shadow: 0 0 24px var(--color-primary-glow) inset;
+}
+
+.share-code {
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .short-landscape-hide {
+    display: none;
+  }
+
+  .game-frame {
+    max-height: calc(100dvh - 3.75rem);
+    width: min(100%, calc((100dvh - 3.75rem) * 2));
+    margin-inline: auto;
+  }
+
+  .site-header {
+    height: 3.25rem !important;
+  }
+
+  .home-layout {
+    min-height: calc(100dvh - 3.25rem) !important;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
+    gap: 1.25rem !important;
+    padding: 0.35rem 1.25rem 0.75rem !important;
+  }
+
+  .home-copy h1 {
+    font-size: clamp(2rem, 7.5vh, 3.1rem) !important;
+    line-height: 0.88 !important;
+  }
+
+  .home-badge {
+    margin-bottom: 0.65rem !important;
+    padding-block: 0.3rem !important;
+  }
+
+  .home-description,
+  .home-stats {
+    display: none !important;
+  }
+
+  .home-form {
+    margin-top: 0.85rem !important;
+    max-width: none !important;
+    flex-direction: row !important;
+    gap: 0.5rem !important;
+  }
+
+  .home-form input,
+  .home-form button {
+    min-height: 2.65rem !important;
+    padding-block: 0.45rem !important;
+  }
+
+  .home-preview .game-frame {
+    width: 100% !important;
+    max-height: none !important;
+  }
+
+  .home-preview > div:last-child {
+    display: none !important;
+  }
+}
